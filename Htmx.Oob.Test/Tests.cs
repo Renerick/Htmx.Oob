@@ -1,4 +1,3 @@
-using FluentAssertions;
 using Htmx.Oob.Example.Controllers;
 using Htmx.Oob.Example.Pages;
 using Htmx.Oob.Items;
@@ -9,6 +8,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Moq;
+using Shouldly;
 using RouteData = Microsoft.AspNetCore.Routing.RouteData;
 
 namespace Htmx.Oob.Test;
@@ -37,13 +37,12 @@ public class Tests
         var controller = new TestController();
         var result = controller.Partial(input);
 
-        var model = result.Should().BeOfType<PartialViewResult>().Which.Model.Should().BeOfType<HtmxOobBuilder>()
-                          .Subject;
-        model.MainResult.Should().BeOfType<PartialViewResult>();
-        model.OobItems.Should().HaveCount(1);
-        var oobItem = model.OobItems.First();
+        var partialResult = result.ShouldBeOfType<PartialViewResult>();
+        var model = partialResult.Model.ShouldBeOfType<HtmxOobBuilder>();
+        model.MainResult.ShouldBeOfType<PartialViewResult>();
+        var oobItem = model.OobItems.ShouldHaveSingleItem();
 
-        oobItem.Should().BeOfType<OobPartial>().Which.Swap.Should().Be(swap);
+        oobItem.ShouldBeOfType<OobPartial>().Swap.ShouldBe(swap);
     }
 
     [Theory]
@@ -53,14 +52,12 @@ public class Tests
         var controller = new TestController();
         var result = controller.ViewComponentAction(input);
 
-        var model = result.Should().BeOfType<PartialViewResult>().Which.Model.Should().BeOfType<HtmxOobBuilder>()
-                          .Subject;
+        var partialResult = result.ShouldBeOfType<PartialViewResult>();
+        var model = partialResult.Model.ShouldBeOfType<HtmxOobBuilder>();
+        model.MainResult.ShouldBeOfType<ViewComponentResult>();
+        var oobItem = model.OobItems.ShouldHaveSingleItem();
 
-        model.MainResult.Should().BeOfType<ViewComponentResult>();
-        model.OobItems.Should().HaveCount(1);
-        var oobItem = model.OobItems.First();
-
-        oobItem.Should().BeOfType<OobViewComponent>().Which.Swap.Should().Be(swap);
+        oobItem.ShouldBeOfType<OobViewComponent>().Swap.ShouldBe(swap);
     }
 
     [Theory]
@@ -87,13 +84,12 @@ public class Tests
 
         var result = page.OnGetPartial(input);
 
-        var model = result.Should().BeOfType<PartialViewResult>().Which.Model.Should().BeOfType<HtmxOobBuilder>()
-                          .Subject;
-        model.MainResult.Should().BeOfType<PartialViewResult>();
-        model.OobItems.Should().HaveCount(1);
-        var oobItem = model.OobItems.First();
+        var partialResult = result.ShouldBeOfType<PartialViewResult>();
+        var model = partialResult.Model.ShouldBeOfType<HtmxOobBuilder>();
+        model.MainResult.ShouldBeOfType<PartialViewResult>();
+        var oobItem = model.OobItems.ShouldHaveSingleItem();
 
-        oobItem.Should().BeOfType<OobPartial>().Which.Swap.Should().Be(swap);
+        oobItem.ShouldBeOfType<OobPartial>().Swap.ShouldBe(swap);
     }
 
     [Theory]
@@ -120,13 +116,11 @@ public class Tests
 
         var result = page.OnGetViewComponent(input);
 
-        var model = result.Should().BeOfType<PartialViewResult>().Which.Model.Should().BeOfType<HtmxOobBuilder>()
-                          .Subject;
+        var partialResult = result.ShouldBeOfType<PartialViewResult>();
+        var model = partialResult.Model.ShouldBeOfType<HtmxOobBuilder>();
+        model.MainResult.ShouldBeOfType<ViewComponentResult>();
+        var oobItem = model.OobItems.ShouldHaveSingleItem();
 
-        model.MainResult.Should().BeOfType<ViewComponentResult>();
-        model.OobItems.Should().HaveCount(1);
-        var oobItem = model.OobItems.First();
-
-        oobItem.Should().BeOfType<OobViewComponent>().Which.Swap.Should().Be(swap);
+        oobItem.ShouldBeOfType<OobViewComponent>().Swap.ShouldBe(swap);
     }
 }
