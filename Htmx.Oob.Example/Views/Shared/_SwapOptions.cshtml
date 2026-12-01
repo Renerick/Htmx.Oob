@@ -1,9 +1,18 @@
-<option value="true">true (default)</option>
+@model bool
+
+@if (Model)
+{
+    <option value="innerHTML">innerHTML (default)</option>
+}
+else
+{
+    <option value="true">true (default)</option>
+    <option value="innerHTML">innerHTML</option>
+    <option value="outerHTML">outerHTML</option>
+}
 <option value="beforebegin">beforebegin</option>
 <option value="afterbegin">afterbegin</option>
 <option value="beforeend">beforeend</option>
 <option value="afterend">afterend</option>
-<option value="innerHTML">innerHTML</option>
-<option value="outerHTML">outerHTML</option>
 <option value="none">none</option>
 <option value="delete">delete</option>

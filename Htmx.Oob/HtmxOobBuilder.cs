@@ -65,4 +65,10 @@ public class HtmxOobBuilder
         OobItems.Add(new OobDelete(id));
         return this;
     }
+
+    public HtmxOobBuilder AddHxPartial(object view, string target, string swap = "true")
+    {
+        OobItems.Add(new HxPartial(view, target, swap));
+        return this;
+    }
 }

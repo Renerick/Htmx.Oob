@@ -32,3 +32,8 @@ public record OobViewComponent(string Swap = "true") : IOobItem
         Arguments = arguments;
     }
 }
+
+public record HxPartial(object? view, string target, string swap = "true") : IOobItem
+{
+    public string Swap => swap;
+}

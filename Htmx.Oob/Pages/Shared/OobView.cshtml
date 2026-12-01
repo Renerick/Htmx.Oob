@@ -96,5 +96,17 @@
             <div hx-swap-oob="@delete.Swap" id="@delete.Id">
             </div>
             break;
+        case HxPartial hxPartial:
+            <hx-partial hx-target="@hxPartial.target" hx-swap="@hxPartial.swap">
+                @switch (hxPartial.view) {
+                    case PartialViewResult p:
+                        @await Html.PartialAsync(p.ViewName, p.Model)
+                        break;
+                    case ViewComponentResult vc:
+                        @(await RenderViewComponentResult(vc))
+                        break;
+                }
+            </hx-partial>
+            break;
     }
 }

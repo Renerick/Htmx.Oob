@@ -29,6 +29,18 @@ public class Tests
         new object?[] { "delete:#123", "delete:#123" },
     };
 
+    public static TheoryData<string?, string> HxPartialSwaps { get; } = new()
+    {
+        { null, "innerHTML" },
+        { "innerHTML", "innerHTML" },
+        { "beforebegin", "beforebegin" },
+        { "afterbegin", "afterbegin" },
+        { "beforeend", "beforeend" },
+        { "afterend", "afterend" },
+        { "none", "none" },
+        { "delete", "delete" },
+    };
+
     [Theory]
     [MemberData(nameof(Swaps))]
     public void ControllerPartialTests(string? input, string swap)
@@ -87,6 +99,63 @@ public class Tests
         var oobItem = model.OobItems.ShouldHaveSingleItem();
 
         oobItem.ShouldBeOfType<OobViewComponent>().Swap.ShouldBe(swap);
+    }
+
+    [Theory]
+    [MemberData(nameof(HxPartialSwaps))]
+    public void ControllerPartialInFragmentTests(string? input, string swap)
+    {
+        var controller = new TestController();
+        var result = controller.PartialInFragmentAction(input);
+
+        var view = AssertHxPartial<PartialViewResult>(result, "#partial-oob", swap);
+        view.ViewName.ShouldBe("_TestPartial");
+    }
+
+    [Theory]
+    [MemberData(nameof(HxPartialSwaps))]
+    public void ControllerViewComponentInFragmentTests(string? input, string swap)
+    {
+        var controller = new TestController();
+        var result = controller.ViewComponentInFragmentAction(input);
+
+        var view = AssertHxPartial<ViewComponentResult>(result, "#vc-oob", swap);
+        view.ViewComponentName.ShouldBe("Test");
+    }
+
+    [Theory]
+    [MemberData(nameof(HxPartialSwaps))]
+    public void PagePartialInFragmentTests(string? input, string swap)
+    {
+        var page = CreatePage();
+        var result = page.OnGetPartialInFragment(input);
+
+        var view = AssertHxPartial<PartialViewResult>(result, "#partial-oob", swap);
+        view.ViewName.ShouldBe("_TestPartial");
+    }
+
+    [Theory]
+    [MemberData(nameof(HxPartialSwaps))]
+    public void PageViewComponentInFragmentTests(string? input, string swap)
+    {
+        var page = CreatePage();
+        var result = page.OnGetViewComponentInFragment(input);
+
+        var view = AssertHxPartial<ViewComponentResult>(result, "#vc-oob", swap);
+        view.ViewComponentName.ShouldBe("Test");
+    }
+
+    private static T AssertHxPartial<T>(IActionResult result, string target, string swap) where T : IActionResult
+    {
+        var partialResult = result.ShouldBeOfType<PartialViewResult>();
+        partialResult.ViewName.ShouldBe("OobView");
+
+        var model = partialResult.Model.ShouldBeOfType<HtmxOobBuilder>();
+        model.MainResult.ShouldBeOfType<T>();
+        var fragment = model.OobItems.ShouldHaveSingleItem().ShouldBeOfType<HxPartial>();
+        fragment.target.ShouldBe(target);
+        fragment.Swap.ShouldBe(swap);
+        return fragment.view.ShouldBeOfType<T>();
     }
 
     private static TestPage CreatePage()

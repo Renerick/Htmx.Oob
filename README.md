@@ -44,6 +44,19 @@ public Task<IViewComponentResult> InvokeAsync(string? swap)
 }
 ```
 
+You can also use `AddHxPartial` to send a partial view or View Component to a target by selector.
+The builder wraps the fragment in an [`<hx-partial>`](https://htmx.org/attributes/hx-partial/) element,
+so you can use your existing views as they are. Unlike previous methods, this one
+doesn't need the modification of the template, but it requires the target selector.
+
+```csharp
+return this.OobView(
+    PartialView("_TestPartial")
+        .WithOob()
+        .AddHxPartial(PartialView("_TestPartial"), target: "#partial-oob", swap: "innerHTML")
+);
+```
+
 Refer to [Example](Htmx.Oob.Example) project for more details on how to use it.
 
 ## How it works

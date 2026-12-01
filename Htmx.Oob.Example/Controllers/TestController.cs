@@ -30,4 +30,24 @@ public class TestController : Controller
                 .AddViewComponent("Test", swap ?? "true")
         );
     }
+
+    [HttpGet("/partial/hx-partial")]
+    public IActionResult PartialInFragmentAction(string? swap)
+    {
+        return this.OobView(
+            PartialView("_TestPartial")
+                .WithOob()
+                .AddHxPartial(PartialView("_TestPartial"), target: "#partial-oob", swap: swap ?? "innerHTML")
+        );
+    }
+
+    [HttpGet("/vc/hx-partial")]
+    public IActionResult ViewComponentInFragmentAction(string? swap)
+    {
+        return this.OobView(
+            ViewComponent("Test")
+                .WithOob()
+                .AddHxPartial(ViewComponent("Test"), target: "#vc-oob", swap: swap ?? "innerHTML")
+        );
+    }
 }

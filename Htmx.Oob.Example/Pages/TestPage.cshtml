@@ -12,7 +12,7 @@
 
 <header class="intro">
     <h1>Razor Page</h1>
-    <p>Choose an out-of-band swap and compare the two targets after sending a request.</p>
+    <p>Compare <code>hx-swap-oob</code> and <code>&lt;hx-partial&gt;</code> updates.</p>
     <a class="reset-link" asp-page="/TestPage">Reset demo</a>
 </header>
 
@@ -20,9 +20,16 @@
     <section class="card demo-card">
         <h2>Partial view</h2>
         <form class="swap-form" hx-get hx-page="/TestPage" hx-page-handler="Partial" hx-target="#partial-target">
-            <label for="partial-swap">Swap mode</label>
+            <label for="partial-swap"><code>hx-swap-oob</code></label>
             <select id="partial-swap" name="swap">
-                <partial name="_SwapOptions" />
+                <partial name="_SwapOptions" model="false" />
+            </select>
+            <button type="submit">Send request</button>
+        </form>
+        <form class="swap-form" hx-get hx-page="/TestPage" hx-page-handler="PartialInFragment" hx-target="#partial-target">
+            <label for="partial-hx-swap"><code>&lt;hx-partial&gt;</code></label>
+            <select id="partial-hx-swap" name="swap">
+                <partial name="_SwapOptions" model="true" />
             </select>
             <button type="submit">Send request</button>
         </form>
@@ -32,9 +39,16 @@
     <section class="card demo-card">
         <h2>View component</h2>
         <form class="swap-form" hx-get hx-page="/TestPage" hx-page-handler="ViewComponent" hx-target="#vc-target">
-            <label for="vc-swap">Swap mode</label>
+            <label for="vc-swap"><code>hx-swap-oob</code></label>
             <select id="vc-swap" name="swap">
-                <partial name="_SwapOptions" />
+                <partial name="_SwapOptions" model="false" />
+            </select>
+            <button type="submit">Send request</button>
+        </form>
+        <form class="swap-form" hx-get hx-page="/TestPage" hx-page-handler="ViewComponentInFragment" hx-target="#vc-target">
+            <label for="vc-hx-swap"><code>&lt;hx-partial&gt;</code></label>
+            <select id="vc-hx-swap" name="swap">
+                <partial name="_SwapOptions" model="true" />
             </select>
             <button type="submit">Send request</button>
         </form>

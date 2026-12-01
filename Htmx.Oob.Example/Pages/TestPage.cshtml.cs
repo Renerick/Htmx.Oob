@@ -27,4 +27,22 @@ public class TestPage : PageModel
                 .AddViewComponent("Test", swap ?? "true")
         );
     }
+
+    public IActionResult OnGetPartialInFragment(string? swap)
+    {
+        return this.OobView(
+            Partial("_TestPartial")
+                .WithOob()
+                .AddHxPartial(Partial("_TestPartial"), target: "#partial-oob", swap: swap ?? "innerHTML")
+        );
+    }
+
+    public IActionResult OnGetViewComponentInFragment(string? swap)
+    {
+        return this.OobView(
+            ViewComponent("Test")
+                .WithOob()
+                .AddHxPartial(ViewComponent("Test"), target: "#vc-oob", swap: swap ?? "innerHTML")
+        );
+    }
 }
