@@ -1,19 +1,17 @@
 name: Publish NuGet package
 
 on:
-  push:
-    tags:
-      - "v[0-9]+.[0-9]+.[0-9]+"
+  release:
+    types: [published]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Set VERSION variable from tag
-        run: echo "VERSION=${GITHUB_REF/refs\/tags\/v/}" >> $GITHUB_ENV
+      - name: Set VERSION variable from release tag
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.head_ref }}
           fetch-depth: 0
       - name: Setup .NET
         uses: actions/setup-dotnet@v6.1.0
@@ -26,6 +24,6 @@ jobs:
       - name: Test
         run: dotnet test --no-build --configuration Release
       - name: Pack
-        run: dotnet pack --no-build --configuration Release -o . --include-symbols -p:SymbolPackageFormat=snupkg -p:Version=${VERSION} -p:ContinuousIntegrationBuild=true
+        run: dotnet pack --no-build --configuration Release -o . --include-symbols -p:SymbolPackageFormat=snupkg -p:Version="$VERSION" -p:ContinuousIntegrationBuild=true
       - name: Publish
         run: dotnet nuget push *.nupkg --source https://nuget.pkg.github.com/renerick/index.json --api-key ${{ secrets.GITHUB_TOKEN }}
