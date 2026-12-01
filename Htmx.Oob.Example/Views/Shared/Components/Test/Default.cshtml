@@ -1,5 +1,9 @@
 ﻿@model dynamic
 
-<div hx-swap-oob="@Model.Swap" id="vc-oob">
-    Partial @(new Random().Next())
+@{
+    string? swap = Model.Swap;
+}
+
+<div hx-swap-oob="@swap" id="@(swap is null ? null : "vc-oob")" class="@(swap is null ? null : "oob-target")">
+    <span class="fragment">View component #@(Random.Shared.Next(100000, 1000000))</span>
 </div>

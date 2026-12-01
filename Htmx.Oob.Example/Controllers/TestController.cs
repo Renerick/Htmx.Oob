@@ -12,7 +12,7 @@ public class TestController : Controller
     }
 
     [HttpGet("/partial")]
-    public IActionResult Partial(string? swap)
+    public IActionResult PartialAction(string? swap)
     {
         return this.OobView(
             PartialView("_TestPartial")

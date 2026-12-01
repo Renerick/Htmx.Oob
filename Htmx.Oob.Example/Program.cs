@@ -3,6 +3,7 @@ builder.Services.AddRazorPages();
 builder.Services.AddControllersWithViews();
 var app = builder.Build();
 
+app.UseStaticFiles();
 app.MapRazorPages();
 app.MapControllers();
 

@@ -1,6 +1,15 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
-namespace Htmx.Oob.Items;
+public interface IOobItem
+{
+    string Swap { get; }
+}
+public record OobDelete(string Id) : IOobItem
+{
+    public string Swap => "delete";
+}
+
+public record OobPartial(string ViewName, object? Model = null, string Swap = "true") : IOobItem;
 
 [NonViewComponent]
 public record OobViewComponent(string Swap = "true") : IOobItem

@@ -1,6 +1,5 @@
 using Htmx.Oob.Example.Controllers;
 using Htmx.Oob.Example.Pages;
-using Htmx.Oob.Items;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
@@ -35,7 +34,7 @@ public class Tests
     public void ControllerPartialTests(string? input, string swap)
     {
         var controller = new TestController();
-        var result = controller.Partial(input);
+        var result = controller.PartialAction(input);
 
         var partialResult = result.ShouldBeOfType<PartialViewResult>();
         var model = partialResult.Model.ShouldBeOfType<HtmxOobBuilder>();
@@ -64,24 +63,7 @@ public class Tests
     [MemberData(nameof(Swaps))]
     public void PagePartialTests(string? input, string swap)
     {
-        var httpContext = new DefaultHttpContext();
-        var modelState = new ModelStateDictionary();
-        var actionContext = new ActionContext(httpContext, new RouteData(), new PageActionDescriptor(), modelState);
-        var modelMetadataProvider = new EmptyModelMetadataProvider();
-        var viewData = new ViewDataDictionary(modelMetadataProvider, modelState);
-        var tempData = new TempDataDictionary(httpContext, Mock.Of<ITempDataProvider>());
-        var pageContext = new PageContext(actionContext)
-        {
-            ViewData = viewData
-        };
-        var page = new TestPage()
-        {
-            MetadataProvider = new EmptyModelMetadataProvider(),
-            PageContext = pageContext,
-            TempData = tempData,
-            Url = new UrlHelper(actionContext)
-        };
-
+        var page = CreatePage();
         var result = page.OnGetPartial(input);
 
         var partialResult = result.ShouldBeOfType<PartialViewResult>();
@@ -96,6 +78,19 @@ public class Tests
     [MemberData(nameof(Swaps))]
     public void PageViewComponentsTests(string? input, string swap)
     {
+        var page = CreatePage();
+        var result = page.OnGetViewComponent(input);
+
+        var partialResult = result.ShouldBeOfType<PartialViewResult>();
+        var model = partialResult.Model.ShouldBeOfType<HtmxOobBuilder>();
+        model.MainResult.ShouldBeOfType<ViewComponentResult>();
+        var oobItem = model.OobItems.ShouldHaveSingleItem();
+
+        oobItem.ShouldBeOfType<OobViewComponent>().Swap.ShouldBe(swap);
+    }
+
+    private static TestPage CreatePage()
+    {
         var httpContext = new DefaultHttpContext();
         var modelState = new ModelStateDictionary();
         var actionContext = new ActionContext(httpContext, new RouteData(), new PageActionDescriptor(), modelState);
@@ -106,21 +101,12 @@ public class Tests
         {
             ViewData = viewData
         };
-        var page = new TestPage()
+        return new TestPage()
         {
-            MetadataProvider = new EmptyModelMetadataProvider(),
+            MetadataProvider = modelMetadataProvider,
             PageContext = pageContext,
             TempData = tempData,
             Url = new UrlHelper(actionContext)
         };
-
-        var result = page.OnGetViewComponent(input);
-
-        var partialResult = result.ShouldBeOfType<PartialViewResult>();
-        var model = partialResult.Model.ShouldBeOfType<HtmxOobBuilder>();
-        model.MainResult.ShouldBeOfType<ViewComponentResult>();
-        var oobItem = model.OobItems.ShouldHaveSingleItem();
-
-        oobItem.ShouldBeOfType<OobViewComponent>().Swap.ShouldBe(swap);
     }
 }

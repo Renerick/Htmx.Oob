@@ -1,66 +1,40 @@
-﻿@model dynamic
-
 @{
-    Layout = null;
+    Layout = "/Views/Shared/_DemoLayout.cshtml";
+    ViewData["Title"] = "MVC controller";
 }
 
-<!DOCTYPE html>
+@section Scripts {
+    <partial name="_DemoHtmx" />
+}
 
-<html lang="en">
-<head>
-    <title>Test controller</title>
-</head>
-<body>
-<div>
-    <h1>Test controller</h1>
-    <h2>Testing partials</h2>
-    <form hx-get hx-controller="Test" hx-action="Partial" hx-target="#partial-target">
-        <select name="swap">
-            <option value="">default</option>
-            <option value="none">none</option>
-            <option value="delete">delete</option>
-            <option value="true">true</option>
-            <option value="beforebegin">beforebegin</option>
-            <option value="beforeend">beforeend</option>
-            <option value="afterbegin">afterbegin</option>
-            <option value="afterend">afterend</option>
-            <option value="innerHTML">innerHTML</option>
-            <option value="outerHTML">outerHTML</option>
-        </select>
-        <button type="submit">Request with oob partial</button>
-    </form>
-    <div id="partial-target">
-        Target data will be here
-    </div>
-    <br/>
-    <div id="partial-oob">
-        Partial will be here
-    </div>
-    <br/>
-    <h2>Testing view components</h2>
-    <form hx-get hx-controller="Test" hx-action="ViewComponentAction" hx-target="#vc-target">
-        <select name="swap">
-            <option value="">none</option>
-            <option value="true">true</option>
-            <option value="beforebegin">beforebegin</option>
-            <option value="beforeend">beforeend</option>
-            <option value="afterbegin">afterbegin</option>
-            <option value="afterend">afterend</option>
-        </select>
-        <button type="submit">Request with oob viewcomponent</button>
-    </form>
-    <div id="vc-target">
-        Target data will be here
-    </div>
-    <br/>
-    <div id="vc-oob">
-        Partial will be here
-    </div>
-    <br/>
-    
-    
-    
-    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js" integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg" crossorigin="anonymous" defer></script>
+<header class="intro">
+    <h1>MVC controller</h1>
+    <p>Choose an out-of-band swap and compare the two targets after sending a request.</p>
+    <a class="reset-link" asp-controller="Test" asp-action="Index">Reset demo</a>
+</header>
+
+<div class="demo-stack">
+    <section class="card demo-card">
+        <h2>Partial view</h2>
+        <form class="swap-form" hx-get hx-controller="Test" hx-action="PartialAction" hx-target="#partial-target">
+            <label for="partial-swap">Swap mode</label>
+            <select id="partial-swap" name="swap">
+                <partial name="_SwapOptions" />
+            </select>
+            <button type="submit">Send request</button>
+        </form>
+        <partial name="_DemoOutputs" model='"partial"' />
+    </section>
+
+    <section class="card demo-card">
+        <h2>View component</h2>
+        <form class="swap-form" hx-get hx-controller="Test" hx-action="ViewComponentAction" hx-target="#vc-target">
+            <label for="vc-swap">Swap mode</label>
+            <select id="vc-swap" name="swap">
+                <partial name="_SwapOptions" />
+            </select>
+            <button type="submit">Send request</button>
+        </form>
+        <partial name="_DemoOutputs" model='"vc"' />
+    </section>
 </div>
-</body>
-</html>

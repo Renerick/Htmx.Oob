@@ -1,0 +1,18 @@
+@model string
+
+<div class="outputs">
+    <div class="output" role="status" aria-label="Main response" aria-atomic="false">
+        <p class="output-label">Main response</p>
+        <div id="@(Model)-target" class="output-body">
+            <span class="placeholder">Waiting for a request</span>
+        </div>
+    </div>
+    <div class="output" role="status" aria-label="Out-of-band target" aria-atomic="false">
+        <p class="output-label">Out-of-band target</p>
+        <div class="output-body">
+            <div id="@(Model)-oob" class="oob-target">
+                <span class="placeholder">Original target content</span>
+            </div>
+        </div>
+    </div>
+</div>

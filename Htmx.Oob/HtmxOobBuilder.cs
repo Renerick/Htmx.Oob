@@ -1,5 +1,4 @@
-﻿using Htmx.Oob.Items;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace Htmx.Oob;
 

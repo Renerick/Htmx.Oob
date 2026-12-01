@@ -1,0 +1,27 @@
+@{
+    var title = ViewData["Title"] as string;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(title is null ? "Htmx.Oob" : $"{title} · Htmx.Oob")</title>
+    <link rel="stylesheet" href="~/demo.css" asp-append-version="true" />
+    @await RenderSectionAsync("Scripts", required: false)
+</head>
+<body>
+    <header class="site-header">
+        <nav class="shell site-nav" aria-label="Demo navigation">
+            <a class="wordmark" asp-page="/Index">Htmx.Oob</a>
+            <div class="nav-links">
+                <a asp-controller="Test" asp-action="Index" aria-current="@(title == "MVC controller" ? "page" : null)">MVC controller</a>
+                <a asp-page="/TestPage" aria-current="@(title == "Razor Page" ? "page" : null)">Razor Page</a>
+            </div>
+        </nav>
+    </header>
+    <main class="shell content">
+        @RenderBody()
+    </main>
+</body>
+</html>
